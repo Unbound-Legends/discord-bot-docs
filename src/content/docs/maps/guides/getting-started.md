@@ -107,16 +107,7 @@ The [Asset Library and Backgrounds guide](/docs/maps/features/asset-library-and-
 
 ## Add a Character or Vehicle
 
-Open **Assets** and select **Your Content**. Characters and vehicles already in the game appear above your uploaded assets, grouped by actor type:
-
-- Player Characters
-- Player Vehicles
-- NPCs
-- NPC Vehicles
-
-Select an actor to place its linked token on the current page.
-
-If the actor isn't listed, add it to the game table first. Return to Maps and reopen **Your Content** to place it.
+In **Assets**, you can place a token for an actor already at the table or bring an actor in from your library. See [Add an Actor to the Game](/docs/maps/features/character-tokens#add-an-actor-to-the-game) for the steps.
 
 Linked tokens can show names, wound or strain bars, hull or system strain, and minion counts. Select one to open its [quick sheet](/docs/maps/features/sheets).
 

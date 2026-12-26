@@ -7,7 +7,7 @@ A linked token represents a character or vehicle from your RPG Sessions game. It
 
 ## Place an Actor from the Game
 
-Open **Assets** and select **Your Content**. Characters and vehicles already in the game appear above your uploaded assets, grouped into:
+Open **Assets** and select **Your Content**. Under **At the table**, you'll find characters and vehicles already in the game, grouped into:
 
 - Player Characters
 - Player Vehicles
@@ -16,18 +16,18 @@ Open **Assets** and select **Your Content**. Characters and vehicles already in 
 
 ![The Your Content tab showing characters from the current game](../../../../assets/guides/maps/features/character-tokens/at-the-table.png)
 
-Select an actor to place it on the current map page. The token uses the actor's image when one is available and starts with its character or vehicle link already set.
+Select an actor under **At the table** to place a linked token at the center of your current map view. The token uses the actor's image if it has one. Placing the token this way doesn't add another entry to the game table.
 
 ## Add an Actor to the Game
 
-If an actor isn't listed in **Your Content**:
+If the actor is in your library and hasn't joined the game yet, you can add it to the table and place its token from Maps.
 
-1. Return to the RPG Sessions game table.
-2. Add the character or vehicle to the game.
-3. Return to **Map Editor** and select **Assets > Your Content**.
-4. Select the actor to place its token.
+1. Open **Assets** and select **Your Content**.
+2. Next to **At the table**, choose **Add PC** for a player character or player vehicle. If you're the GM, choose **Add NPC** for a non-player character or NPC vehicle. You can only select actors from your own library.
+3. In **Select from library**, select the actor and click **Add**. The actor joins the game table and Maps prompts you to place its token.
+4. Click where you want the linked token to land.
 
-Only actors already in the game appear in Maps. Placing one creates a linked map token without adding another copy to the game table.
+If you've selected an actor and change your mind before clicking **Add**, click **Cancel** to leave the table as it was. If you've already clicked **Add**, pressing `Esc` while the map has focus cancels token placement. The actor stays at the table without a token. To place it later, reopen **Your Content** and select it once under **At the table** so you can use the entry you already added.
 
 ## Token Stats
 

@@ -44,11 +44,7 @@ Deleting an uploaded image removes it from your library. Check any maps that use
 
 ## Place Actors
 
-The **Your Content** tab lists characters and vehicles already attached to the game above your uploaded assets. Select one to place a linked token.
-
-If an actor isn't listed, add it to the RPG Sessions game table first, then return to **Your Content**.
-
-See [Character and Vehicle Tokens](/docs/maps/features/character-tokens) for stats, visibility, and movement rules.
+Use **Your Content** to place a linked token for an actor already at the table or bring one in from your library. See [Add an Actor to the Game](/docs/maps/features/character-tokens#add-an-actor-to-the-game) for the steps.
 
 ## Import a Spritesheet
 
