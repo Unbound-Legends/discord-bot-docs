@@ -1,9 +1,13 @@
-import { access, readdir, readFile } from 'node:fs/promises';
+import { access, readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 
 const root = process.cwd();
 const docsRoot = path.join(root, 'src/content/docs');
 const assetsRoot = path.join(root, 'src/assets');
+const siteHost = 'rpgsessions.com';
+// Astro only creates these files during a build, so --built checks them against dist/.
+const generatedFilePattern = /^\/docs\/(?:_astro\/|pagefind\/|sitemap-(?:index|\d+)\.xml$)/;
+const checkBuiltFiles = process.argv.includes('--built');
 const sourceExtensions = new Set(['.astro', '.css', '.js', '.jsx', '.json', '.md', '.mdx', '.mjs', '.scss', '.ts', '.tsx']);
 
 async function walkFiles(directory) {
@@ -74,11 +78,37 @@ function lineNumber(content, index) {
   return content.slice(0, index).split('\n').length;
 }
 
+// Markdown allows balanced or escaped parentheses in a link destination.
+function readLinkDestination(content, start) {
+  let depth = 0;
+  let end = start;
+
+  while (end < content.length && !/\s/.test(content[end])) {
+    if (content[end] === ')' && depth === 0) break;
+    if (content[end] === '(') depth += 1;
+    if (content[end] === ')') depth -= 1;
+    end += /^\\[\\()]/.test(content.slice(end, end + 2)) ? 2 : 1;
+  }
+
+  const closesLink = /(?:\s+['"][^'"]*['"])?\)/y;
+  closesLink.lastIndex = end;
+  if (end === start || depth !== 0 || !closesLink.test(content)) return null;
+  const destination = content.slice(start, end).replace(/\\([!-/:-@[-`{-~])/g, '$1');
+  return { destination, end: closesLink.lastIndex };
+}
+
 function getLinks(content) {
   const links = [];
+  const linkStart = /(!?)\[[^\]]*]\(/g;
+  let match;
 
-  for (const match of content.matchAll(/(!?)\[[^\]]*]\(([^)\s]+)(?:\s+['"][^'"]*['"])?\)/g)) {
-    if (!match[1]) links.push({ destination: match[2], index: match.index });
+  while ((match = linkStart.exec(content))) {
+    const link = readLinkDestination(content, linkStart.lastIndex);
+    if (!link) continue;
+
+    // Continue after the whole link so its title isn't read as another link.
+    linkStart.lastIndex = link.end;
+    if (!match[1]) links.push({ destination: link.destination, index: match.index });
   }
 
   for (const match of content.matchAll(/\bhref\s*=\s*['"]([^'"]+)['"]/g)) {
@@ -97,13 +127,36 @@ function getMarkdownImages(content) {
 }
 
 function resolveDocumentLink(currentRoute, destination) {
-  if (/^(?:[a-z]+:)?\/\//i.test(destination) || /^(?:mailto|tel):/i.test(destination)) return null;
+  const base = `https://${siteHost}${currentRoute}`;
+  if (!URL.canParse(destination, base)) return null;
 
-  const url = new URL(destination, `https://docs.local${currentRoute}`);
-  if (!url.pathname.startsWith('/docs')) return null;
+  const url = new URL(destination, base);
+  if (url.host !== siteHost || !/^\/docs(?:\/|$)/.test(url.pathname)) return null;
 
-  const route = normalizeRoute(decodeURIComponent(url.pathname).replace(/\.(?:md|mdx|html)$/, ''));
-  return { route, anchor: decodeURIComponent(url.hash.slice(1)) };
+  // Keep extensions and /index, because the site only serves the exact route.
+  try {
+    const pathname = decodeURIComponent(url.pathname);
+    return { pathname, route: pathname.replace(/\/+$/, ''), anchor: decodeURIComponent(url.hash.slice(1)) };
+  } catch {
+    return { malformed: true };
+  }
+}
+
+async function isServedFile(directory, pathname) {
+  const servedRoot = path.join(root, directory);
+  const file = path.join(servedRoot, pathname.slice('/docs'.length));
+  if (!file.startsWith(servedRoot + path.sep)) return false;
+
+  try {
+    return (await stat(file)).isFile();
+  } catch {
+    return false;
+  }
+}
+
+function suggestRoute(route) {
+  const suggestion = normalizeRoute(route.replace(/\.(?:md|mdx|html)$/i, ''));
+  return suggestion !== route && documentsByRoute.has(suggestion) ? ` (use ${suggestion})` : '';
 }
 
 async function fileExists(file) {
@@ -130,6 +183,7 @@ sourceFiles.push(path.join(root, 'astro.config.mjs'));
 const documents = [];
 const documentsByRoute = new Map();
 const errors = [];
+const deferredLinks = [];
 
 for (const file of docFiles) {
   const content = await readFile(file, 'utf8');
@@ -172,10 +226,25 @@ for (const document of documents) {
     const resolved = resolveDocumentLink(document.route, link.destination);
     if (!resolved) continue;
 
-    const target = documentsByRoute.get(resolved.route);
     const location = `${path.relative(root, document.file)}:${lineNumber(document.content, link.index)}`;
+    if (resolved.malformed) {
+      errors.push(`${location}: internal link has invalid percent encoding: ${link.destination}`);
+      continue;
+    }
+
+    const target = documentsByRoute.get(resolved.route);
     if (!target) {
-      errors.push(`${location}: internal link does not resolve: ${link.destination}`);
+      // Only pages can be served with a trailing slash.
+      const isFilePath = !resolved.pathname.endsWith('/');
+      if (isFilePath && (await isServedFile('public', resolved.pathname))) continue;
+      if (isFilePath && generatedFilePattern.test(resolved.pathname)) {
+        if (!checkBuiltFiles) {
+          deferredLinks.push(`${location}: ${link.destination}`);
+          continue;
+        }
+        if (await isServedFile('dist', resolved.pathname)) continue;
+      }
+      errors.push(`${location}: internal link does not resolve: ${link.destination}${suggestRoute(resolved.route)}`);
     } else if (resolved.anchor && !target.headingIds.has(resolved.anchor)) {
       errors.push(`${location}: linked heading does not resolve: ${link.destination}`);
     }
@@ -238,6 +307,11 @@ for (const asset of assetPaths) {
   if (!referencedAssets.has(asset)) {
     errors.push(`${path.relative(root, asset)}: asset is not referenced`);
   }
+}
+
+if (deferredLinks.length > 0) {
+  console.log('Links to generated files are not checked until npm run build:');
+  for (const link of deferredLinks) console.log(`- ${link}`);
 }
 
 errors.sort();
