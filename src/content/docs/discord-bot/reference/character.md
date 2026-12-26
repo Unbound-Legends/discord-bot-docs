@@ -13,7 +13,7 @@ Below is a list of subcommands available under `/character`:
 3. **[`/character edit`](#character-edit)** - Edit character attributes or information.
 4. **[`/character list`](#character-list)** - List all characters associated with your account.
 5. **[`/character damage`](#character-damage)** - Calculate and display your character's damage.
-6. **[`/character crit`](character-crit.md)** - View information regarding your character's critical hit stats.
+6. **[`/character crit`](/docs/reference/character-crit)** - View information regarding your character's critical hit stats.
 
 ## `/character select`
 
