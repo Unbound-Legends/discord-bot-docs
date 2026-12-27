@@ -75,23 +75,34 @@ If defeated-token greyscale is enabled in [Settings](/docs/maps/features/setting
 
 ## Visibility Levels
 
-The game table's actor visibility controls what players can learn from a linked token.
+Use **Player Visibility** in an NPC or NPC vehicle's quick sheet to control whether players see the actor in their rosters and which details they can read. The table shows the built-in levels for a token you've placed where players can see it.
 
-| Visibility | Token | Name | Stats and Sheet |
-|------------|-------|------|-----------------|
-| Hidden | Shown     | `?????` | Hidden |
-| Visible | Shown | `?????` | Hidden |
-| Known | Shown | Shown | Hidden |
-| Full | Shown | Shown | Shown |
+| Level | Rosters | Token | Name | Sheet |
+|-------|---------|-------|------|-------|
+| Hidden | Absent | Shown | `?????` | Opens masked |
+| Visible | Masked | Shown | `?????` | Image only |
+| Known | By name | Shown | Real name | Name and image |
+| Full | By name | Shown | Real name | Includes stats |
 
-The GM always sees the real actor and can edit its visibility. A GM using [Player Preview](/docs/maps/features/gm-controls#preview-the-player-view) sees the player-facing result instead.
+The **Rosters** column covers the game table and the Maps **Actors** panel. For **Visible**, the masked row in **Actors** doesn't open a sheet. Start by selecting the token on the map. On desktop, use **Sheet** in the asset toolbar if the sheet doesn't open automatically. On mobile, open the selected asset's action menu from the top bar and choose **Character Sheet** or **Vehicle Sheet**.
 
-Map visibility still applies on top of actor visibility. A token can also be hidden by:
+At **Hidden**, the quick sheet masks the name, image, and stats. The token art stays visible on the map.
 
-- The asset's hidden toggle
-- A GM-only layer
-- Fog of war
-- Lighting concealment
+### Conceal a Token's Position
+
+Set map visibility before placing a token you want to keep out of sight.
+
+- In **Assets**, enable [**Add as hidden**](/docs/maps/features/gm-controls#add-new-assets-as-hidden). To conceal a token you've already placed, use the [asset visibility control](/docs/maps/features/gm-controls#hide-an-asset).
+- In **Layers**, choose **Restrict to GM only** on the layer you want to use, then select that layer before placing the token.
+- To stage tokens under fog, enable **Add as hidden** before placement. Clicking an actor in **Your Content**, using **Add All to Map**, or using **Add Selected** drops tokens at or around the center of your current view. Keep the tokens hidden while you move them into position.
+
+  Use **Cover** in the [Fog tool](/docs/maps/features/fog-of-war#cover-an-area). Stay in **GM View** and check that the translucent fog covers every edge of each token. Fill any gaps while the tokens are still hidden.
+
+  Keep the assets hidden until you're ready to reveal them, including if you turn on **Dynamic Lighting** during play. A shown token's [light](/docs/maps/features/lighting-and-walls#token-light-sources) can reach past the fog and give away its position. Use [**Player View**](/docs/maps/features/gm-controls#preview-the-player-view) to confirm the hidden tokens are absent from the map and **Map Assets**.
+
+  When you're ready to reveal the encounter, return to **GM View**, use **Reveal** to uncover the area, then choose **Show to Players** for the tokens you want to show.
+
+During play, [**NPC Visibility in Shadow**](/docs/maps/features/lighting-and-walls#lighting-settings) controls what players can see when an NPC token is in shadow.
 
 ## Movement Permissions
 

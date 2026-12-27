@@ -21,7 +21,7 @@ The panel has an **Assets** tab for everyone and a GM-only **Players** tab.
 
 The Assets tab groups named tokens on the current page. Use the name filter to narrow the list, then select a row to move the camera to that token.
 
-Players see only tokens they are allowed to perceive. Hidden actors, fog, layers, and other map visibility rules still apply.
+**Map Assets** lists placed tokens players can see on the current map. A token can appear here as `?????` even when the actor is **Hidden** and absent from the roster. See [actor visibility levels](/docs/maps/features/character-tokens#visibility-levels) for how names are shown. Hiding the asset, placing it on a GM-only layer, or fully covering it with fog also removes it from the player's Map Assets list.
 
 ## Select Assets from the List
 

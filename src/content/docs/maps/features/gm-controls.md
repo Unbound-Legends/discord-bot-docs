@@ -22,7 +22,7 @@ Use it before a session and after changing visibility, fog, lighting, doors, loo
 
 ## Hide an Asset
 
-Select an asset and use the visibility action to hide it from players. Hidden assets remain visible to the GM, with a visual indicator showing that players can't see them.
+Select the asset. On desktop, open **GM** in the asset toolbar. On mobile, open the selected asset's action menu from the top bar. Choose **Hide from Players**. The asset stays visible to you, with an indicator showing that players can't see it.
 
 Good uses include:
 
@@ -56,14 +56,9 @@ The GM can still move every token. Layer locks, asset locks, and wall collision 
 
 ## Control Actor Visibility
 
-NPC and vehicle visibility comes from the game table. From the quick sheet, a GM can choose:
+Use **Player Visibility** in an NPC or NPC vehicle's quick sheet to control its roster entry, name, and sheet details. A placed token can still appear as `?????` when its actor is **Hidden**. See the [actor visibility table](/docs/maps/features/character-tokens#visibility-levels) for what each level shows players.
 
-- **Hidden**: Players don't receive the actor.
-- **Visible**: Players see a masked name and no stats.
-- **Known**: Players see the real name but no stats.
-- **Full**: Players see the available stats and sheet.
-
-See [Character and Vehicle Tokens](/docs/maps/features/character-tokens#visibility-levels) for how these levels appear on the map.
+If you need to keep the location secret, [conceal the token on the map](/docs/maps/features/character-tokens#conceal-a-tokens-position).
 
 ## Summon Players
 
@@ -103,8 +98,8 @@ A useful prep order is:
 
 1. Create or import the map page.
 2. Lock the background layer.
-3. Add hidden NPCs, loot, notes, and portals.
+3. Once your NPCs and NPC vehicles are at the table, open **Actors**. Select **Open** beside each one you want to keep off the player roster and set **Player Visibility** to **Hidden**. Enable **Add as hidden** before placing the tokens or any other assets you plan to reveal later.
 4. Draw fog and configure lighting.
 5. Set the default view.
-6. Turn on Player Preview and check the full map.
-7. Return to GM View before players join.
+6. Switch to **Player View** and check the map and **Map Assets** for anything you plan to reveal later.
+7. Return to **GM View** before players join.

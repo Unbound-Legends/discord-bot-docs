@@ -51,7 +51,7 @@ Select an asset and open its settings to override the page defaults. A token can
 - Use a custom color
 - Add a flicker effect
 
-Hidden or concealed tokens don't emit visible light, even if their override is set to always on. This keeps a hidden actor from revealing its position through its glow or shadow.
+Hiding an asset from players or putting it on a GM-only layer suppresses its light, even with an always-on override. A token under fog can still light uncovered areas within its radius.
 
 ## Exploration
 

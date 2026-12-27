@@ -28,7 +28,7 @@ An encounter card can show:
 ## Activate an Encounter
 
 1. Select **Activate** or **Add missing**.
-2. Review the RPG Sessions confirmation dialog.
+2. Review the RPG Sessions confirmation if it appears, then wait for **At table**.
 
 Maps keeps the encounter locked until both character and vehicle updates finish, so a second click won't create duplicates.
 
@@ -55,16 +55,15 @@ After you choose and activate the encounter, the token links to the live actor w
 
 ## Visibility and Player Access
 
-Only GMs can browse and activate encounters from Maps. Once the actors are at the table, normal [actor visibility](/docs/maps/features/character-tokens#visibility-levels) controls what players see.
+Only GMs can browse and activate encounters from Maps. See [actor visibility levels](/docs/maps/features/character-tokens#visibility-levels) for what players can see once the actors are at the table.
 
-Use **Add as hidden** before placement if the encounter should stay concealed until combat starts.
+A placed token can give away an adversary's position even at **Hidden**. Use **Add as hidden** or [choose a GM-only layer](/docs/maps/features/character-tokens#conceal-a-tokens-position) before placing encounter tokens.
 
 ## Encounter Prep Workflow
 
-1. Build the encounter in RPG Sessions.
-2. Open the destination map page.
-3. Enable **Add as hidden** if needed.
-4. Activate the encounter.
-5. Place its actors.
-6. Move them to the right layer and positions.
-7. Check the scene in Player Preview.
+Build the encounter in RPG Sessions and open its destination map page before you start.
+
+1. In **Assets > Encounters**, enable **Add as hidden**, then activate the encounter.
+2. Once the encounter shows **At table**, close **Assets** and open **Actors**. Select **Open** beside each NPC or NPC vehicle you want to keep off the player roster, then set **Player Visibility** to **Hidden**.
+3. Return to **Assets > Encounters** and select **View** for the encounter. Choose **Add All to Map**, or select the actors you want and use **Add Selected**.
+4. Move the hidden tokens into position. Switch to **Player View** and check that the tokens are absent from the map and **Map Assets** before returning to **GM View**.
